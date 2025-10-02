@@ -1,0 +1,103 @@
+Iniciando teste em Sat Sep 20 17:07:11 -03 2025
+=== COMPILANDO PROJETO ===
+=== BUILD CHAT P2P ===
+Compilando projeto...
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.projeto.redes:chat-p2p >---------------------
+[INFO] Building chat-p2p 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ chat-p2p ---
+[INFO] Deleting /Users/mariasme/projeto-redes-2025-v2/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ chat-p2p ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /Users/mariasme/projeto-redes-2025-v2/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ chat-p2p ---
+[INFO] Changes detected - recompiling the module!
+[WARNING] File encoding has not been set, using platform encoding UTF-8, i.e. build is platform dependent!
+[INFO] Compiling 18 source files to /Users/mariasme/projeto-redes-2025-v2/target/classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.047 s
+[INFO] Finished at: 2025-09-20T17:07:13-03:00
+[INFO] ------------------------------------------------------------------------
+✓ Compilacao OK
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.projeto.redes:chat-p2p >---------------------
+[INFO] Building chat-p2p 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:copy-dependencies (default-cli) @ chat-p2p ---
+[INFO] com.fasterxml.jackson.core:jackson-databind:jar:2.15.2 already exists in destination.
+[INFO] com.fasterxml.jackson.core:jackson-annotations:jar:2.15.2 already exists in destination.
+[INFO] com.fasterxml.jackson.core:jackson-core:jar:2.15.2 already exists in destination.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.722 s
+[INFO] Finished at: 2025-09-20T17:07:15-03:00
+[INFO] ------------------------------------------------------------------------
+✓ Build concluido!
+
+Para executar:
+  Servidor: java -cp 'bin:bin/lib/*' server.ChatServer
+  Cliente:  java -cp 'bin:bin/lib/*' client.ChatClient
+  Teste:    java -cp 'bin:bin/lib/*' tests.ClientServerTest
+=== INICIANDO SERVIDOR ===
+Servidor iniciado com PID: 47840
+✓ Servidor iniciado com sucesso
+=== TESTANDO CLIENTE: testUser1 ===
+Cliente testUser1 finalizado
+--- LOG DO CLIENTE testUser1 ---
+=== CLIENTE CHAT P2P ===
+Digite seu username: DEBUG: Enviando CONNECT para testUser1
+--- FIM LOG testUser1 ---
+=== TESTANDO CLIENTE: testUser2 ===
+Cliente testUser2 finalizado
+--- LOG DO CLIENTE testUser2 ---
+=== CLIENTE CHAT P2P ===
+Digite seu username: DEBUG: Enviando CONNECT para testUser2
+--- FIM LOG testUser2 ---
+=== TESTANDO CLIENTE: testUser3 ===
+Cliente testUser3 finalizado
+--- LOG DO CLIENTE testUser3 ---
+=== CLIENTE CHAT P2P ===
+Digite seu username: DEBUG: Enviando CONNECT para testUser3
+--- FIM LOG testUser3 ---
+=== PARANDO SERVIDOR ===
+--- LOG DO SERVIDOR ---
+=== SERVIDOR CHAT P2P ===
+Servidor iniciado na porta 8080
+Aguardando conexoes...
+Monitor de heartbeat iniciado
+Nova conexao de: /127.0.0.1
+Nova conexao de: /127.0.0.1
+Nova conexao de: /127.0.0.1
+
+Parando servidor...
+Monitor de heartbeat parado
+Servidor parado.
+--- FIM LOG SERVIDOR ---
+
+=== ANALISE DOS RESULTADOS ===
+✓ Servidor iniciou corretamente
+✓ Conexoes detectadas: 3
+✓ Mensagens CONNECT processadas: 0
+✓ Joins em salas: 0
+✓ Mensagens de chat: 0
+./test_all.sh: line 122: [: too many arguments
+✓ Nenhum erro encontrado
+
+=== RESUMO FINAL ===
+Teste concluido em Sat Sep 20 17:07:29 -03 2025
+Logs salvos em: logs/
+Log principal: logs/test_20250920_170711.log
+./test_all.sh: line 137: [: too many arguments
+❌ TESTE FALHOU - Verificar logs

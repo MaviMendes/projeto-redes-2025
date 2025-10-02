@@ -1,0 +1,249 @@
+================================================================================
+                    DOCUMENTACAO DO PROTOCOLO DE REDE
+================================================================================
+PROTOCOLO: TCP/IP Socket Programming
+PORTA SERVIDOR: 8080
+FORMATO MENSAGENS: JSON sobre TCP
+ENCODING: UTF-8
+
+TIPOS DE MENSAGEM SUPORTADOS:
+- CONNECT: Cliente solicita conexao ao servidor
+- JOIN_ROOM: Cliente entra em sala de chat
+- LEAVE_ROOM: Cliente sai da sala atual
+- ROOM_MESSAGE: Mensagem publica na sala
+- PRIVATE_MESSAGE: Mensagem privada entre usuarios
+- LIST_USERS: Solicita lista de usuarios online
+- LIST_FILES: Solicita lista de arquivos disponiveis
+- REGISTER_FILE: Registra arquivo para compartilhamento P2P
+- REQUEST_FILE: Solicita download de arquivo P2P
+- ACK: Confirmacao de operacao bem-sucedida
+- ERROR: Notificacao de erro
+- SERVER_INFO: Informacoes do servidor para cliente
+- HEARTBEAT: Verificacao de conexao ativa
+- DISCONNECT: Cliente solicita desconexao
+
+ESTRUTURA JSON DAS MENSAGENS:
+{
+  "type": "TIPO_MENSAGEM",
+  "sender": "nome_usuario",
+  "room": "nome_sala",
+  "timestamp": 1234567890123,
+  "payload": { dados_especificos }
+}
+
+FLUXO DE COMUNICACAO:
+1. Cliente conecta via TCP socket na porta 8080
+2. Cliente envia CONNECT com username
+3. Servidor responde com ACK de confirmacao
+4. Cliente pode enviar comandos (JOIN_ROOM, mensagens, etc)
+5. Servidor processa e responde/broadcast conforme necessario
+6. Conexao mantida ate DISCONNECT ou timeout
+================================================================================
+=== LOG INICIADO EM 2025-10-01 18:14:01 ===
+
+=== SERVIDOR CHAT P2P ===
+Servidor iniciado na porta 8080
+Aguardando conexoes...
+Monitor de heartbeat iniciado
+DEBUG: Criando ClientHandler para /127.0.0.1
+DEBUG: Streams criados com sucesso
+Nova conexao de: /127.0.0.1
+DEBUG: ClientHandler iniciado para /127.0.0.1
+>>> MENSAGEM RECEBIDA <<<
+PROTOCOLO: TCP/JSON
+ORIGEM: /127.0.0.1:55967
+CONTEUDO: {"type":"CONNECT","sender":"mavi","room":null,"timestamp":1759353256440,"payload":{}}
+PARSE: Sucesso - Tipo: CONNECT, Usuario: mavi
+=== PROCESSAMENTO DE MENSAGEM ===
+TIPO: CONNECT
+USUARIO: mavi
+ACAO: Autenticar usuario no servidor
+DEBUG: Processando CONNECT
+DEBUG: Username extraido: mavi
+DEBUG: Adicionando cliente 'mavi' ao mapa de clientes conectados
+DEBUG: Total de clientes conectados: 1
+DEBUG: Enviando ACK: Conectado com sucesso
+<<< MENSAGEM ENVIADA <<<
+PROTOCOLO: TCP/JSON
+DESTINO: mavi (/127.0.0.1)
+TIPO: ACK
+CONTEUDO: {"type":"ACK","sender":"SERVER","room":null,"timestamp":1759353256693,"payload":{"text":"Conectado com sucesso"}}
+
+Cliente conectado: mavi
+
+
+>>> MENSAGEM RECEBIDA <<<
+PROTOCOLO: TCP/JSON
+ORIGEM: /127.0.0.1:55967
+CONTEUDO: {"type":"JOIN_ROOM","sender":"mavi","room":null,"timestamp":1759353272077,"payload":{"room":"sala1"}}
+PARSE: Sucesso - Tipo: JOIN_ROOM, Usuario: mavi
+=== PROCESSAMENTO DE MENSAGEM ===
+TIPO: JOIN_ROOM
+USUARIO: mavi
+ACAO: Entrar em sala de chat
+DEBUG: Processando JOIN_ROOM para usuario: mavi
+DEBUG: Nome da sala extraido do payload: sala1
+DEBUG: Entrando na sala 'sala1'
+Usuario mavi entrou na sala sala1
+DEBUG: Usuario 'mavi' agora esta na sala 'sala1'
+DEBUG: Sala 'sala1' tem 1 usuarios
+DEBUG: Enviando ACK: Entrou na sala: sala1
+<<< MENSAGEM ENVIADA <<<
+PROTOCOLO: TCP/JSON
+DESTINO: mavi (/127.0.0.1)
+TIPO: ACK
+CONTEUDO: {"type":"ACK","sender":"SERVER","room":null,"timestamp":1759353272083,"payload":{"text":"Entrou na sala: sala1"}}
+
+DEBUG: Notificando outros usuarios da entrada
+DEBUG: Broadcasting para sala 'sala1' - tipo: SERVER_INFO
+DEBUG: Sala encontrada com 1 usuarios
+DEBUG: Enviando para usuario: mavi
+<<< MENSAGEM ENVIADA <<<
+PROTOCOLO: TCP/JSON
+DESTINO: mavi (/127.0.0.1)
+TIPO: SERVER_INFO
+CONTEUDO: {"type":"SERVER_INFO","sender":"SERVER","room":"sala1","timestamp":1759353272085,"payload":{"text":"mavi entrou na sala"}}
+
+
+
+>>> MENSAGEM RECEBIDA <<<
+PROTOCOLO: TCP/JSON
+ORIGEM: /127.0.0.1:55967
+CONTEUDO: {"type":"LIST_FILES","sender":"mavi","room":null,"timestamp":1759353283231,"payload":{}}
+PARSE: Sucesso - Tipo: LIST_FILES, Usuario: mavi
+=== PROCESSAMENTO DE MENSAGEM ===
+TIPO: LIST_FILES
+USUARIO: mavi
+ACAO: Listar arquivos disponiveis
+<<< MENSAGEM ENVIADA <<<
+PROTOCOLO: TCP/JSON
+DESTINO: mavi (/127.0.0.1)
+TIPO: SERVER_INFO
+CONTEUDO: {"type":"SERVER_INFO","sender":"SERVER","room":null,"timestamp":1759353283236,"payload":{"files":[],"room":"sala1"}}
+
+
+
+>>> MENSAGEM RECEBIDA <<<
+PROTOCOLO: TCP/JSON
+ORIGEM: /127.0.0.1:55967
+CONTEUDO: {"type":"LIST_FILES","sender":"mavi","room":null,"timestamp":1759353300040,"payload":{}}
+PARSE: Sucesso - Tipo: LIST_FILES, Usuario: mavi
+=== PROCESSAMENTO DE MENSAGEM ===
+TIPO: LIST_FILES
+USUARIO: mavi
+ACAO: Listar arquivos disponiveis
+<<< MENSAGEM ENVIADA <<<
+PROTOCOLO: TCP/JSON
+DESTINO: mavi (/127.0.0.1)
+TIPO: SERVER_INFO
+CONTEUDO: {"type":"SERVER_INFO","sender":"SERVER","room":null,"timestamp":1759353300044,"payload":{"files":[],"room":"sala1"}}
+
+
+
+DEBUG: Criando ClientHandler para /127.0.0.1
+DEBUG: Streams criados com sucesso
+Nova conexao de: /127.0.0.1
+DEBUG: ClientHandler iniciado para /127.0.0.1
+>>> MENSAGEM RECEBIDA <<<
+PROTOCOLO: TCP/JSON
+ORIGEM: /127.0.0.1:56182
+CONTEUDO: {"type":"CONNECT","sender":"bob","room":null,"timestamp":1759353311091,"payload":{}}
+PARSE: Sucesso - Tipo: CONNECT, Usuario: bob
+=== PROCESSAMENTO DE MENSAGEM ===
+TIPO: CONNECT
+USUARIO: bob
+ACAO: Autenticar usuario no servidor
+DEBUG: Processando CONNECT
+DEBUG: Username extraido: bob
+DEBUG: Adicionando cliente 'bob' ao mapa de clientes conectados
+DEBUG: Total de clientes conectados: 2
+DEBUG: Enviando ACK: Conectado com sucesso
+<<< MENSAGEM ENVIADA <<<
+PROTOCOLO: TCP/JSON
+DESTINO: bob (/127.0.0.1)
+TIPO: ACK
+CONTEUDO: {"type":"ACK","sender":"SERVER","room":null,"timestamp":1759353311206,"payload":{"text":"Conectado com sucesso"}}
+
+Cliente conectado: bob
+
+
+>>> MENSAGEM RECEBIDA <<<
+PROTOCOLO: TCP/JSON
+ORIGEM: /127.0.0.1:56182
+CONTEUDO: {"type":"JOIN_ROOM","sender":"bob","room":null,"timestamp":1759353316133,"payload":{"room":"sala1"}}
+PARSE: Sucesso - Tipo: JOIN_ROOM, Usuario: bob
+=== PROCESSAMENTO DE MENSAGEM ===
+TIPO: JOIN_ROOM
+USUARIO: bob
+ACAO: Entrar em sala de chat
+DEBUG: Processando JOIN_ROOM para usuario: bob
+DEBUG: Nome da sala extraido do payload: sala1
+DEBUG: Entrando na sala 'sala1'
+Usuario bob entrou na sala sala1
+DEBUG: Usuario 'bob' agora esta na sala 'sala1'
+DEBUG: Sala 'sala1' tem 2 usuarios
+DEBUG: Enviando ACK: Entrou na sala: sala1
+<<< MENSAGEM ENVIADA <<<
+PROTOCOLO: TCP/JSON
+DESTINO: bob (/127.0.0.1)
+TIPO: ACK
+CONTEUDO: {"type":"ACK","sender":"SERVER","room":null,"timestamp":1759353316138,"payload":{"text":"Entrou na sala: sala1"}}
+
+DEBUG: Notificando outros usuarios da entrada
+DEBUG: Broadcasting para sala 'sala1' - tipo: SERVER_INFO
+DEBUG: Sala encontrada com 2 usuarios
+DEBUG: Enviando para usuario: mavi
+<<< MENSAGEM ENVIADA <<<
+PROTOCOLO: TCP/JSON
+DESTINO: mavi (/127.0.0.1)
+TIPO: SERVER_INFO
+CONTEUDO: {"type":"SERVER_INFO","sender":"SERVER","room":"sala1","timestamp":1759353316139,"payload":{"text":"bob entrou na sala"}}
+
+DEBUG: Enviando para usuario: bob
+<<< MENSAGEM ENVIADA <<<
+PROTOCOLO: TCP/JSON
+DESTINO: bob (/127.0.0.1)
+TIPO: SERVER_INFO
+CONTEUDO: {"type":"SERVER_INFO","sender":"SERVER","room":"sala1","timestamp":1759353316139,"payload":{"text":"bob entrou na sala"}}
+
+
+
+>>> MENSAGEM RECEBIDA <<<
+PROTOCOLO: TCP/JSON
+ORIGEM: /127.0.0.1:56182
+CONTEUDO: {"type":"LIST_FILES","sender":"bob","room":null,"timestamp":1759353328648,"payload":{}}
+PARSE: Sucesso - Tipo: LIST_FILES, Usuario: bob
+=== PROCESSAMENTO DE MENSAGEM ===
+TIPO: LIST_FILES
+USUARIO: bob
+ACAO: Listar arquivos disponiveis
+<<< MENSAGEM ENVIADA <<<
+PROTOCOLO: TCP/JSON
+DESTINO: bob (/127.0.0.1)
+TIPO: SERVER_INFO
+CONTEUDO: {"type":"SERVER_INFO","sender":"SERVER","room":null,"timestamp":1759353328652,"payload":{"files":[],"room":"sala1"}}
+
+
+
+>>> MENSAGEM RECEBIDA <<<
+PROTOCOLO: TCP/JSON
+ORIGEM: /127.0.0.1:56182
+CONTEUDO: {"type":"LIST_FILES","sender":"bob","room":null,"timestamp":1759353358742,"payload":{}}
+PARSE: Sucesso - Tipo: LIST_FILES, Usuario: bob
+=== PROCESSAMENTO DE MENSAGEM ===
+TIPO: LIST_FILES
+USUARIO: bob
+ACAO: Listar arquivos disponiveis
+<<< MENSAGEM ENVIADA <<<
+PROTOCOLO: TCP/JSON
+DESTINO: bob (/127.0.0.1)
+TIPO: SERVER_INFO
+CONTEUDO: {"type":"SERVER_INFO","sender":"SERVER","room":null,"timestamp":1759353358746,"payload":{"files":[],"room":"sala1"}}
+
+
+
+Cliente mavi timeout - removendo
+
+Parando servidor...
+Monitor de heartbeat parado
+=== SERVIDOR PARADO ===

@@ -1,0 +1,41 @@
+"Labirinto Digital"
+
+Entre fios e conexões,
+Dados viajam em milhões,
+TCP/IP guiando o caminho,
+Pacotes nunca andam sozinhos.
+
+Roteadores como guardiões,
+Switches fazendo conexões,
+Em velocidade de luz correm bits,
+Por cabos e redes sem fios mil.
+
+No protocolo HTTP,
+Navegamos sem parar,
+DNS traduzindo nomes,
+Para IPs sem hesitar.
+
+Firewall protege as portas,
+Como sentinela digital,
+Enquanto o cabo ethernet
+Traz sinal fundamental.
+
+Na nuvem flutuam dados,
+Em servidores a processar,
+LANs, WANs e VLANs,
+Teias a se entrelaçar.
+
+Banda larga ou fibra ótica,
+O sinal sempre vai passar,
+Na grande teia mundial,
+Que não para de pulsar.
+
+Em topologias diversas,
+Estrela, anel ou malha a brilhar,
+OSI com suas camadas,
+Nos ajuda a organizar.
+
+Na era da informação,
+Redes são nossa extensão,
+Conectando o mundo inteiro,
+Numa eterna transmissão.

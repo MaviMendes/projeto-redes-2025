@@ -1,0 +1,51 @@
+================================================================================
+                    DOCUMENTACAO DO PROTOCOLO DE REDE
+================================================================================
+PROTOCOLO: TCP/IP Socket Programming
+PORTA SERVIDOR: 8080
+FORMATO MENSAGENS: JSON sobre TCP
+ENCODING: UTF-8
+
+TIPOS DE MENSAGEM SUPORTADOS:
+- CONNECT: Cliente solicita conexao ao servidor
+- JOIN_ROOM: Cliente entra em sala de chat
+- LEAVE_ROOM: Cliente sai da sala atual
+- ROOM_MESSAGE: Mensagem publica na sala
+- PRIVATE_MESSAGE: Mensagem privada entre usuarios
+- LIST_USERS: Solicita lista de usuarios online
+- LIST_FILES: Solicita lista de arquivos disponiveis
+- REGISTER_FILE: Registra arquivo para compartilhamento P2P
+- REQUEST_FILE: Solicita download de arquivo P2P
+- ACK: Confirmacao de operacao bem-sucedida
+- ERROR: Notificacao de erro
+- SERVER_INFO: Informacoes do servidor para cliente
+- HEARTBEAT: Verificacao de conexao ativa
+- DISCONNECT: Cliente solicita desconexao
+
+ESTRUTURA JSON DAS MENSAGENS:
+{
+  "type": "TIPO_MENSAGEM",
+  "sender": "nome_usuario",
+  "room": "nome_sala",
+  "timestamp": 1234567890123,
+  "payload": { dados_especificos }
+}
+
+FLUXO DE COMUNICACAO:
+1. Cliente conecta via TCP socket na porta 8080
+2. Cliente envia CONNECT com username
+3. Servidor responde com ACK de confirmacao
+4. Cliente pode enviar comandos (JOIN_ROOM, mensagens, etc)
+5. Servidor processa e responde/broadcast conforme necessario
+6. Conexao mantida ate DISCONNECT ou timeout
+================================================================================
+=== LOG INICIADO EM 2025-09-20 17:53:57 ===
+
+=== SERVIDOR CHAT P2P ===
+Servidor iniciado na porta 8080
+Aguardando conexoes...
+Monitor de heartbeat iniciado
+
+Parando servidor...
+Monitor de heartbeat parado
+=== SERVIDOR PARADO ===
